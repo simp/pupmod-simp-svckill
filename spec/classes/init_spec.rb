@@ -23,8 +23,16 @@ describe 'svckill' do
            'rhel-configure', 'rhel-dmesg', 'rhel-import-state', 'rhel-loadmodules', 'rhel-readonly', 'selinuxfsrelabel', '^autovt@.*', 'sandbox']
         end
         let(:redhat_8_list) do
-          ['chronyd', 'rndg', 'firewalld', 'nftables', 'ebtables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'loadmodules',
-           'kdump', 'rsyslog', 'selinux-autorelabel-mark', 'timedatex', '^autovt@.*']
+          ['chronyd', 'firewalld', 'nftables', 'ebtables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'loadmodules',
+           'kdump', 'rsyslog', 'selinux-autorelabel-mark', 'timedatex', '^autovt@.*', 'import-state', 'nis-domainname', 'systemd-pstore']
+        end
+        let(:redhat_9_list) do
+          ['chronyd', 'firewalld', 'nftables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'kdump', 'rsyslog',
+           'selinux-autorelabel-mark', '^autovt@.*', 'nis-domainname', 'systemd-boot-update', 'systemd-network-generator', 'systemd-pstore']
+        end
+        let(:redhat_10_list) do
+          ['chronyd', 'firewalld', 'nftables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'kdump', 'rsyslog',
+           'selinux-autorelabel-mark', '^autovt@.*', 'audit-rules', 'fips-crypto-policy-overlay', 'systemd-confext', 'systemd-network-generator', 'systemd-pstore', 'systemd-sysext']
         end
 
         before :each do
@@ -48,11 +56,13 @@ describe 'svckill' do
                          else
                            []
                          end
-            expected_ignore_list = if facts[:os][:release][:major].to_i >= 8
-                                     redhat_8_list + redhat_family_list + extra_list + kvm_virtual_list + common_list
-                                   else
-                                     redhat_7_list + redhat_family_list + extra_list + kvm_virtual_list + common_list
-                                   end
+            release_list = case facts[:os][:release][:major].to_i
+                           when 10 then redhat_10_list
+                           when 9 then redhat_9_list
+                           when 8 then redhat_8_list
+                           else redhat_7_list
+                           end
+            expected_ignore_list = release_list + redhat_family_list + extra_list + kvm_virtual_list + common_list
             is_expected.to create_svckill('svckill').with({
                                                             mode: 'warning',
               ignore: expected_ignore_list
@@ -80,11 +90,13 @@ describe 'svckill' do
                          else
                            []
                          end
-            expected_ignore_list = if facts[:os][:release][:major].to_i >= 8
-                                     redhat_8_list + redhat_family_list + extra_list + common_list_without_sshd
-                                   else
-                                     redhat_7_list + redhat_family_list + extra_list + common_list_without_sshd
-                                   end
+            release_list = case facts[:os][:release][:major].to_i
+                           when 10 then redhat_10_list
+                           when 9 then redhat_9_list
+                           when 8 then redhat_8_list
+                           else redhat_7_list
+                           end
+            expected_ignore_list = release_list + redhat_family_list + extra_list + common_list_without_sshd
             is_expected.to create_svckill('svckill').with({
                                                             mode: 'warning',
               ignore: expected_ignore_list

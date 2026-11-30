@@ -1,3 +1,8 @@
+* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 5.2.1
+- Rebuild the EL8, EL9 and EL10 default ignore lists from a default install of each
+  release: add the vendor units enabled by default, and remove the misspelled
+  `rndg` and the units that do not exist on EL9 and EL10
+
 * Thu Oct 08 2026 Steven Pritchard <steve@sicura.us> - 5.2.0
 - Add support for OpenVox 9
 - Update metadata.json dependency ranges from the Forge

@@ -1,18 +1,19 @@
 ---
 svckill::ignore_defaults:
   - chronyd
-  - rndg
   - firewalld
   - nftables
-  - ebtables
   - NetworkManager
   - NetworkManager-dispatcher
   - NetworkManager-wait-online
   - ^systemd-nspawn@.*
   - microcode
-  - loadmodules
   - kdump
   - rsyslog
   - selinux-autorelabel-mark
-  - timedatex
   - ^autovt@.*
+# Vendor units enabled by default on a minimal EL9 install
+  - nis-domainname
+  - systemd-boot-update
+  - systemd-network-generator
+  - systemd-pstore
