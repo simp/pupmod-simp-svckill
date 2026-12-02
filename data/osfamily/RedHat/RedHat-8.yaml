@@ -19,3 +19,5 @@ svckill::ignore_defaults:
   - import-state
   - nis-domainname
   - systemd-pstore
+# Enabled by preset when readonly-root is installed
+  - readonly-root

@@ -15,24 +15,28 @@ describe 'svckill' do
           [ 'dbus.*', 'getty.*', 'irqbalance', 'gpm', 'messagebus', 'libvirt-guests', 'blk-availability', 'lvm2-lvmetad', 'lvm2-lvmpolld', 'lvm2-monitor', 'mdmonitor', 'mcstrans',
             'netcf-transaction', 'netlabel', 'portreserve', 'restorecond', 'sysstat', 'prefdm', 'krb524', 'mdmpd', 'readahead_later', 'lm_sensors']
         end
-        let(:redhat_os_list) { [ '^rhsm*'] }
-        let(:redhat_6_list) { ['amtu', 'haldaemon', 'udev-post', 'netfs', 'sandbox', 'killall', 'iptables', 'ip6tables', 'ebtables', 'network', 'NetworkManager', 'rc' ] }
-        let(:redhat_7_list) do
-          ['goferd', 'iptables', 'ip6tables', 'ebtables', 'firewalld', 'nftables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', 'network', 'rc', '^systemd-nspawn@.*',
-           'systemd-bootchart', 'systemd-readahead-collect', 'systemd-readahead-drop', 'systemd-readahead-replay', 'microcode', 'kdump', 'rsyslog', 'rhel-autorelabel-mark', 'rhel-autorelabel',
-           'rhel-configure', 'rhel-dmesg', 'rhel-import-state', 'rhel-loadmodules', 'rhel-readonly', 'selinuxfsrelabel', '^autovt@.*', 'sandbox']
-        end
+        let(:redhat_os_list) { ['rhsm', 'rhsm-facts', 'rhsmcertd'] }
         let(:redhat_8_list) do
           ['chronyd', 'firewalld', 'nftables', 'ebtables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'loadmodules',
-           'kdump', 'rsyslog', 'selinux-autorelabel-mark', 'timedatex', '^autovt@.*', 'import-state', 'nis-domainname', 'systemd-pstore']
+           'kdump', 'rsyslog', 'selinux-autorelabel-mark', 'timedatex', '^autovt@.*', 'import-state', 'nis-domainname', 'systemd-pstore', 'readonly-root']
         end
         let(:redhat_9_list) do
           ['chronyd', 'firewalld', 'nftables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'kdump', 'rsyslog',
-           'selinux-autorelabel-mark', '^autovt@.*', 'nis-domainname', 'systemd-boot-update', 'systemd-network-generator', 'systemd-pstore']
+           'selinux-autorelabel-mark', '^autovt@.*', 'loadmodules', 'import-state', 'readonly-root', 'ebtables', 'nis-domainname', 'systemd-boot-update',
+           'systemd-network-generator', 'systemd-pstore']
         end
         let(:redhat_10_list) do
           ['chronyd', 'firewalld', 'nftables', 'NetworkManager', 'NetworkManager-dispatcher', 'NetworkManager-wait-online', '^systemd-nspawn@.*', 'microcode', 'kdump', 'rsyslog',
-           'selinux-autorelabel-mark', '^autovt@.*', 'audit-rules', 'fips-crypto-policy-overlay', 'systemd-confext', 'systemd-network-generator', 'systemd-pstore', 'systemd-sysext']
+           'selinux-autorelabel-mark', '^autovt@.*', 'import-state', 'readonly-root', 'ebtables', 'loadmodules', 'audit-rules', 'fips-crypto-policy-overlay',
+           'systemd-confext', 'systemd-network-generator', 'systemd-pstore', 'systemd-sysext']
+        end
+
+        let(:release_list) do
+          {
+            10 => redhat_10_list,
+            9 => redhat_9_list,
+            8 => redhat_8_list,
+          }.fetch(os_facts[:os][:release][:major].to_i)
         end
 
         before :each do
@@ -56,12 +60,6 @@ describe 'svckill' do
                          else
                            []
                          end
-            release_list = case facts[:os][:release][:major].to_i
-                           when 10 then redhat_10_list
-                           when 9 then redhat_9_list
-                           when 8 then redhat_8_list
-                           else redhat_7_list
-                           end
             expected_ignore_list = release_list + redhat_family_list + extra_list + kvm_virtual_list + common_list
             is_expected.to create_svckill('svckill').with({
                                                             mode: 'warning',
@@ -90,12 +88,6 @@ describe 'svckill' do
                          else
                            []
                          end
-            release_list = case facts[:os][:release][:major].to_i
-                           when 10 then redhat_10_list
-                           when 9 then redhat_9_list
-                           when 8 then redhat_8_list
-                           else redhat_7_list
-                           end
             expected_ignore_list = release_list + redhat_family_list + extra_list + common_list_without_sshd
             is_expected.to create_svckill('svckill').with({
                                                             mode: 'warning',

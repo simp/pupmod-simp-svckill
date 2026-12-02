@@ -12,6 +12,12 @@ svckill::ignore_defaults:
   - rsyslog
   - selinux-autorelabel-mark
   - ^autovt@.*
+# Enabled by preset when initscripts or readonly-root is installed
+  - import-state
+  - readonly-root
+# Not enabled by preset; ignored before 5.2.1, kept so upgrades don't start disabling them
+  - ebtables
+  - loadmodules
 # Vendor units enabled by default on a minimal EL10 install
   - audit-rules
   - fips-crypto-policy-overlay
