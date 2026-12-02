@@ -1,7 +1,10 @@
 * Wed Dec 02 2026 Hazel Caballero <hazel@sicura.us> - 5.2.2
-- Restore `loadmodules` and `ebtables` to the EL9 and EL10 ignore lists, ignore
-  `import-state` and `readonly-root` on EL8-10, and fix the `^rhsm*` pattern so it
-  matches `rhsmcertd`
+- Restore `loadmodules` and `ebtables` to the EL9 and EL10 ignore lists, which
+  5.2.1 dropped
+- Ignore `import-state` on EL9 and EL10, and `readonly-root` on EL8, EL9 and EL10
+- On RHEL, ignore the subscription-manager units `rhsm`, `rhsm-facts` and
+  `rhsmcertd`; the old `^rhsm*` pattern did not match `rhsmcertd`. A
+  `--^rhsm*` knockout no longer applies; use `--rhsm` (and the others) instead
 
 * Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 5.2.1
 - Rebuild the EL8, EL9 and EL10 default ignore lists from a default install of each
