@@ -3,15 +3,20 @@ svckill::ignore_defaults:
   - chronyd
   - firewalld
   - nftables
+  - ebtables
   - NetworkManager
   - NetworkManager-dispatcher
   - NetworkManager-wait-online
   - ^systemd-nspawn@.*
   - microcode
+  - loadmodules
   - kdump
   - rsyslog
   - selinux-autorelabel-mark
   - ^autovt@.*
+# Enabled by preset when initscripts or readonly-root is installed
+  - import-state
+  - readonly-root
 # Vendor units enabled by default on a minimal EL10 install
   - audit-rules
   - fips-crypto-policy-overlay

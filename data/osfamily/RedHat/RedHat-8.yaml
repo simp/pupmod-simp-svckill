@@ -18,4 +18,5 @@ svckill::ignore_defaults:
 # Vendor units enabled by default on a minimal EL8 install
   - import-state
   - nis-domainname
+  - readonly-root
   - systemd-pstore

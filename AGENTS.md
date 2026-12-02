@@ -134,7 +134,7 @@ The actual reaper.
   a `simp_options` lookup expecting parity with other modules.
 - **Ignore entries are anchored regexes, not literals.** The provider matches
   each ignore entry as `Regexp.new("^#{x}$")` (`kill.rb`). The default data
-  relies on this (e.g. `^pe-.*`, `^rhsm*`, `^autovt@.*`). A bare name like
+  relies on this (e.g. `^pe-.*`, `^rhsm.*`, `^autovt@.*`). A bare name like
   `sshd` still works because it anchors to the whole service name.
 - **The ignore file is regex-capable and comment-aware.** Lines beginning with
   `#` in an `ignorefiles` file are dropped (`kill.rb`); other lines are
