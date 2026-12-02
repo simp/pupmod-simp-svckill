@@ -1,7 +1,6 @@
 ---
 svckill::ignore_defaults:
   - chronyd
-  - rndg
   - firewalld
   - nftables
   - ebtables
@@ -16,3 +15,7 @@ svckill::ignore_defaults:
   - selinux-autorelabel-mark
   - timedatex
   - ^autovt@.*
+# Vendor units enabled by default on a minimal EL8 install
+  - import-state
+  - nis-domainname
+  - systemd-pstore
